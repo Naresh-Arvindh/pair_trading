@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useApp } from "../store";
 
 export function PageHeader({ title, desc }: { title: string; desc: string }) {
-  const { mode } = useApp();
   return (
     <header className="page-head">
       <div>
@@ -31,8 +30,8 @@ export const Banner = ({ kind = "error", children, onRetry }: { kind?: "error" |
     <span>{children}</span>{onRetry && <button className="btn ghost" onClick={onRetry}>Retry</button>}
   </div>
 );
-export const Btn = ({ children, busy, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { busy?: boolean }) => (
-  <button className="btn" {...p} disabled={p.disabled || busy}>{busy ? "Working…" : children}</button>
+export const Btn = ({ children, busy, className, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { busy?: boolean }) => (
+  <button className={`btn ${className ?? ""}`.trim()} {...p} disabled={p.disabled || busy}>{busy ? "Working…" : children}</button>
 );
 export function EngineNote() {
   const { mode } = useApp();

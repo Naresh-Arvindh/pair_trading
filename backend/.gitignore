@@ -1,0 +1,5 @@
+/target/
+/agent_state.json
+/agent_state.json.tmp
+*.log
+.env

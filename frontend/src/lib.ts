@@ -6,6 +6,12 @@ export const actionLabel = (a: string) => {
   return m ? `${cap(m[1])} A / ${cap(m[2])} B` : cap(a.replace(/_/g, " "));
 };
 export const num = (v: number | null | undefined, d = 2) => (typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—");
+export const latencyLabel = (ms: number | null | undefined) => {
+  if (typeof ms !== "number" || !Number.isFinite(ms) || ms < 0) return "—";
+  if (ms === 0) return "<1 ms";
+  if (ms < 1) return `${Math.max(1, Math.round(ms * 1_000))} µs`;
+  return `${ms.toFixed(2)} ms`;
+};
 export const universeLabel = (k: string) => (k === "us" ? "US equities" : k === "india" ? "India equities" : k);
 export const formatTs = (ts: string) => {
   const n = Number(ts);

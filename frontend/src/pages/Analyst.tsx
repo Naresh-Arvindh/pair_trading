@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api } from "../services/api";
 import { demoChat } from "../fixtures";
 import { useApp } from "../store";
-import { useAsync } from "../lib";
+import { latencyLabel, useAsync } from "../lib";
 import { Banner, Btn, Card, Footer, PageHeader } from "../components/ui";
 import type { ChatResult } from "../types";
 
@@ -33,7 +33,7 @@ export default function Analyst() {
             <p>{r.data.response}</p>
             {r.data.verdict && (
               <dl className="kv"><dt>Veto</dt><dd className="mono">{String(r.data.verdict.veto)}</dd><dt>Catalyst</dt><dd className="mono">{r.data.verdict.catalyst_type}</dd>
-                <dt>Reason</dt><dd>{r.data.verdict.reason}</dd><dt>Latency</dt><dd className="mono">{r.data.verdict.latency_ms ?? "—"} ms</dd></dl>)}
+                <dt>Reason</dt><dd>{r.data.verdict.reason}</dd><dt>Risk evaluation</dt><dd className="mono">{latencyLabel(r.data.verdict.latency_ms)}</dd></dl>)}
           </div>)}
       </Card>
       <Footer />

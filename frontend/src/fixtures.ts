@@ -29,14 +29,14 @@ export const demoTraces = (): Trace[] => [
   { timestamp: "1765550689", pair: "NVDA-AMD", z_score: -2.04, steps_executed: 4, verdict: demoPair("NVDA-AMD").verdict, skipped_duplicate: false },
 ];
 export const demoBenchmark = (): Benchmark => ({
-  title: "Simulated 10-case classification evaluation",
+  mode: "DEMO_SMOKE_TEST",
   cases: [
-    ["ACME-BETA", "SHOCK", true, true, "-18% (simulated)", "Regulator suspends flagship product line"],
-    ["GAMMA-DELT", "SHOCK", true, true, "-22% (simulated)", "Company discloses accounting restatement"],
-    ["PEP-KO", "NOISE", false, false, "-0.8% (simulated)", "Analyst trims price target on currency headwinds"],
-    ["JPM-BAC", "NOISE", false, false, "+0.4% (simulated)", "Routine dividend update announced"],
-  ].map(([pair, type, e, s, mv, h]) => ({ pair: pair as string, type: type as string, expected_veto: e as boolean, slm_veto: s as boolean, result: "PASS", documented_move: mv as string, headline: h as string, latency_ms: 180 })),
-  metrics: { structural_shock_recall: "2/2 caught", routine_noise_specificity: "2/2 ignored", overall_accuracy: "4/4", disclosure: "Simulated illustration only. Not real benchmark output." },
+    { pair: "ACME-BETA", headline: "Regulator suspends flagship product line", expected_smoke_outcome: "VETO", actual: "VETO", decision_source: "DEMO", reason: "Illustrative severe event.", latency_ms: 0.18 },
+    { pair: "GAMMA-DELT", headline: "Company discloses accounting restatement", expected_smoke_outcome: "VETO", actual: "VETO", decision_source: "DEMO", reason: "Illustrative reporting event.", latency_ms: 0.18 },
+    { pair: "PEP-KO", headline: "Analyst trims price target on currency headwinds", expected_smoke_outcome: "CLEAR", actual: "CLEAR", decision_source: "DEMO", reason: "Illustrative routine commentary.", latency_ms: 0.18 },
+    { pair: "JPM-BAC", headline: "Routine dividend update announced", expected_smoke_outcome: "REVIEW", actual: "REVIEW", decision_source: "DEMO", reason: "Illustrative uncertain event.", latency_ms: 0.18 },
+  ],
+  disclosure: "Simulated interface examples only; not results from the engine or a real benchmark.",
 });
 export const demoChat = (prompt: string): ChatResult =>
   prompt.startsWith("simulate:")

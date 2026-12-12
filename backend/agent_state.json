@@ -1,77 +1,404 @@
 {
-  "last_pair": "SUNPHARMA-DRREDDY",
-  "last_z_score": -1.4403701158430766,
+  "last_pair": "PEP-KO",
+  "last_z_score": -0.5920365045276454,
   "last_verdict": {
     "veto": true,
-    "catalyst_type": "STRUCTURAL",
-    "reason": "[SUNPHARMA.NS] Sun Pharma Completes Acquisition Of Organon In An All-Cash Txn - Nasdaq",
+    "catalyst_type": "REVIEW",
+    "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
     "is_fallback": true,
-    "latency_ms": 0
+    "latency_ms": 0.073208,
+    "decision_status": "REVIEW",
+    "decision_source": "DATA_QUALITY",
+    "review_required": true,
+    "matched_rule": "STALE_MARKET_DATA",
+    "raw_model_output": null
   },
   "seen_headlines": [
+    "[KO] A Retiree Who Bought 1,000 Coca-Cola Shares in 2000 Now Owns 2,000 and Collects $4,240 a Year Without Selling - Yahoo Finance",
+    "[KO] Coca-Cola Could Be More Than Just a Dividend Stock, 19% Upside Ahead - 24/7 Wall St.",
+    "[KO] Here's How Much Income $10,000 in Coca-Cola Stock Pays Each Year - The Motley Fool",
+    "[KO] Warren Buffett Paid $1.3 Billion for His Coca-Cola Shares. They Now Pay Berkshire About $848 Million a Year in Dividends - Yahoo Finance",
+    "[PEP] Better Dividend Stock to Buy With $5,000 Before the End of 2026: Altria or PepsiCo? - The Motley Fool",
+    "[PEP] PepsiCo Paid $3.85B for Rockstar; in PEP Stock, $3.84B Now - FourWeekMBA",
     "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
     "[PEP] The One Number PepsiCo Stock Investors Should Watch - Trefis",
-    "[KO] A Retiree Who Bought 1,000 Coca-Cola Shares in 2000 Now Owns 2,000 and Collects $4,240 a Year Without Selling - Yahoo Finance",
-    "[KO] Coca-Cola Stock Hit an All-Time High in November. Is It Too Late to Buy? - The Motley Fool",
+    "[INFY.NS] Infosys Limited (INFY) Stock Forecasts - Yahoo Finance",
+    "[INFY.NS] Infosys Share Price Falls Over 1.5% as New US H-1B Visa Wage Rules Weigh on IT Stocks - Kotak Neo",
+    "[INFY.NS] Why Is Infosys Stock Gaining Tuesday? - Benzinga",
+    "[INFY.NS] Why Is Infosys Stock Gaining Tuesday? - TradingView",
+    "[HDFCBANK.NS] HDFC Bank (HDB) Just Flashed Golden Cross Signal: Do You Buy? - Yahoo Finance",
+    "[HDFCBANK.NS] HDFC Bank Limited Announces Postal Ballot for Re-appointment of Directors - Nasdaq",
+    "[HDFCBANK.NS] HDFC Bank flat as stock hovers near ₹854 - TradingView",
+    "[HDFCBANK.NS] India's HDFC Bank falls as investors weigh impact of outsider CEO pick - Reuters",
+    "[ICICIBANK.NS] ICICI Bank Limited (IBN) Stock Price and Data - Business Insider",
+    "[ICICIBANK.NS] ICICI Bank Limited announced the pricing of USD 60 million Senior Unsecured Floating Rate Notes - Nasdaq",
+    "[ICICIBANK.NS] If You Invested $100 In ICICI Bank Stock 15 Years Ago, You Would Have This Much Today - Benzinga",
+    "[ICICIBANK.NS] What Makes ICICI Bank (IBN) a New Strong Buy Stock - Yahoo Finance",
+    "[AMD] AMD vs. Qualcomm: As AI Bubble Fears Grow, Which Semiconductor Stock Offers Better Value for 2027? - The Motley Fool",
+    "[AMD] Nvidia Isn’t the Only AI Chip Stock That Could Make Investors Rich - Yahoo Finance",
+    "[AMD] Own AMD Or Nvidia? Both Valuations Roughly Halved - Trefis",
+    "[AMD] What's Going On With AMD Stock Friday? - Benzinga",
+    "[NVDA] Here’s how bad the Nvidia scandal could get - Vox",
+    "[NVDA] Is Nvidia Stock a Buy After Jensen Huang's Testimony to Congress? - The Motley Fool",
+    "[NVDA] Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027. - The Motley Fool",
+    "[NVDA] Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027 - Nasdaq",
+    "[PEP] PepsiCo Is Down 30% From Its High, but It Has Raised Its Dividend for 54 Straight Years. Here's Why I'd Buy in December. - Nasdaq",
+    "[INFY.NS] Infosys Limited Tokenized Stock (Coinbase) USD (INFYC-USD) Cryptocurrency Profile & Facts - Yahoo Finance - Yahoo! Finance Canada",
+    "[TCS.NS] (TCS) Equity Market Report (TCS:CA) - Stock Traders Daily",
+    "[TCS.NS] IT Stocks Decline: Wipro, Infosys, TCS Shares Fall As US Finalises H-1B Visa Wage Hike Rule - NDTV Profit",
+    "[TCS.NS] TCS Secures Multi-Year AI-Led IT Deal With Agfa; Shares Fall 0.19% - HDFC Sky",
+    "[TCS.NS] TCS shares rise over 1% as company expands AI capabilities through Mistral tie-up - TradingView",
+    "[DRREDDY.NS] Biocon, Cipla, Dr Reddy's: Jefferies Sees Earnings Recovery Ahead. Which Pharma Stock Has The Edge? - NDTV Profit",
+    "[DRREDDY.NS] DR. REDDY'S LABORATORIES LIMITE (DRREDDY-EQ.NS) Stock Forum & Discussion - Yahoo Finance - Yahoo! Finance Canada",
+    "[DRREDDY.NS] Dr. Reddy's Laboratories rallies Monday, outperforms competitors - MarketWatch",
+    "[DRREDDY.NS] Why is Dr Reddy’s Laboratories stock rising today? - Investing.com",
     "[SUNPHARMA.NS] Sun Pharma Completes Acquisition Of Organon In An All-Cash Txn - Nasdaq",
+    "[SUNPHARMA.NS] Sun Pharma closes $11.75 Bn Organon buyout, eyes $350 Mn in synergies over 4 years - ETPharma",
+    "[SUNPHARMA.NS] Sun Pharma completes Organon acquisition and delists it from the NYSE - MLQ.ai",
     "[SUNPHARMA.NS] Sun Pharmaceutical Industries Limited (SUNPHARMA) Completes Organon Acquisition - TradingView",
-    "[DRREDDY.NS] DR. REDDY'S LABORATORIES LIMITE (DRREDDY-EQ.NS) Stock Forum &amp; Discussion - Yahoo Finance - Yahoo! Finance Canada",
-    "[DRREDDY.NS] Why is Dr Reddy’s Laboratories stock rising today? - Investing.com"
+    "[NVDA] Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027 - The Globe and Mail",
+    "[ICICIBANK.NS] Here’s How Much You Would Have Made Owning ICICI Bank Stock In The Last 10 Years - Benzinga"
   ],
   "trace_history": [
     {
-      "timestamp": "1797068591",
+      "timestamp": "1797105621",
       "pair": "PEP-KO",
-      "z_score": -0.3049130756184412,
+      "z_score": -0.5920365045276454,
       "steps_executed": 4,
       "verdict": {
         "veto": true,
-        "catalyst_type": "STRUCTURAL",
-        "reason": "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
         "is_fallback": true,
-        "latency_ms": 0
+        "latency_ms": 0.0,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
       },
       "skipped_duplicate": false
     },
     {
-      "timestamp": "1797070040",
+      "timestamp": "1797105664",
       "pair": "PEP-KO",
-      "z_score": -0.3049130756184412,
+      "z_score": -0.5920365045276454,
       "steps_executed": 4,
       "verdict": {
         "veto": true,
-        "catalyst_type": "STRUCTURAL",
-        "reason": "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
         "is_fallback": true,
-        "latency_ms": 0
+        "latency_ms": 0.0,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
       },
       "skipped_duplicate": false
     },
     {
-      "timestamp": "1797071512",
+      "timestamp": "1797105692",
       "pair": "PEP-KO",
-      "z_score": -0.3049130756184412,
+      "z_score": -0.5920365045276454,
       "steps_executed": 4,
       "verdict": {
         "veto": true,
-        "catalyst_type": "STRUCTURAL",
-        "reason": "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. At least one constituent news feed failed; available headlines are incomplete. Market bars are stale or their age could not be verified; do not treat this signal as current.",
         "is_fallback": true,
-        "latency_ms": 0
+        "latency_ms": 0.0,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
       },
       "skipped_duplicate": false
     },
     {
-      "timestamp": "1797071600",
+      "timestamp": "1797105704",
+      "pair": "TCS-INFY",
+      "z_score": 2.435874135402659,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. At least one constituent news feed failed; available headlines are incomplete. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.0,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797105714",
+      "pair": "HDFCBANK-ICICIBANK",
+      "z_score": -0.6033270786689606,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.0,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797105764",
+      "pair": "NVDA-AMD",
+      "z_score": -2.1043628358840327,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.0,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797105773",
+      "pair": "NVDA-AMD",
+      "z_score": -2.1043628358840327,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.0,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797106161",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.06999999999999999,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797106510",
+      "pair": "TCS-INFY",
+      "z_score": 2.435874135402659,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.063208,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797106647",
+      "pair": "HDFCBANK-ICICIBANK",
+      "z_score": -0.6033270786689606,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.052459,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797106661",
       "pair": "SUNPHARMA-DRREDDY",
-      "z_score": -1.4403701158430766,
+      "z_score": -1.9530285367677205,
       "steps_executed": 4,
       "verdict": {
         "veto": true,
-        "catalyst_type": "STRUCTURAL",
-        "reason": "[SUNPHARMA.NS] Sun Pharma Completes Acquisition Of Organon In An All-Cash Txn - Nasdaq",
+        "catalyst_type": "REVIEW",
+        "reason": "A merger or acquisition can change the pair thesis; assess transaction terms and affected constituents. Market bars are stale or their age could not be verified; do not treat this signal as current.",
         "is_fallback": true,
-        "latency_ms": 0
+        "latency_ms": 0.06883299999999999,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797106668",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.038125,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797106681",
+      "pair": "NVDA-AMD",
+      "z_score": -2.1043628358840327,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.06162499999999999,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797106833",
+      "pair": "SUNPHARMA-DRREDDY",
+      "z_score": -1.9530285367677205,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "A merger or acquisition can change the pair thesis; assess transaction terms and affected constituents. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.06887499999999999,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797107114",
+      "pair": "HDFCBANK-ICICIBANK",
+      "z_score": -0.6033270786689606,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.06741699999999999,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797107386",
+      "pair": "HDFCBANK-ICICIBANK",
+      "z_score": -0.6033270786689606,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.065458,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797108467",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.063334,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797108574",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.073208,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
       },
       "skipped_duplicate": false
     }

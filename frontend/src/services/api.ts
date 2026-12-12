@@ -1,4 +1,4 @@
-import type { Benchmark, ChatResult, ExploreRow, PairResult, Trace, Universes } from "../types";
+import type { Benchmark, CandidatePairs, ChatResult, ExploreRow, LabeledRiskCase, PairBenchmark, PairResult, RiskBenchmark, Trace, Universes } from "../types";
 
 export const API_BASE: string = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8080";
 
@@ -31,6 +31,11 @@ export const api = {
   explore: async (universe: string) => (await request<{ explore: ExploreRow[] }>(`/api/explore?${q({ universe })}`)).explore,
   alerts: async () => (await request<{ alerts: Trace[] }>("/api/alerts", undefined, 15_000)).alerts,
   benchmark: () => request<Benchmark>("/api/benchmark"),
+  benchmarkCandidates: (market: string) => request<CandidatePairs>(`/api/v1/benchmark/candidates?${q({ market })}`, undefined, 15_000),
+  pairBenchmark: (market: string, lookback = 60, cost_bps_per_leg = 5) =>
+    request<PairBenchmark>("/api/v1/benchmark/pairs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ market, lookback, cost_bps_per_leg }) }, 180_000),
+  riskBenchmark: (cases: LabeledRiskCase[]) =>
+    request<RiskBenchmark>("/api/v1/benchmark/risk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cases }) }, 30_000),
   chat: (prompt: string) =>
     request<ChatResult>("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) }),
 };

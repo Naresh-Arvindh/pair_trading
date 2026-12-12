@@ -1,8 +1,12 @@
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+//! OLS hedge ratio and spread statistics. These calculations are not a
+//! cointegration test and do not establish that a pair is mean reverting.
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PairSignal {
     pub latest_ratio: f64,
     pub mean: f64,
-    #[allow(dead_code)]
     pub std_dev: f64,
     pub z_score: f64,
     pub action: String,
@@ -10,122 +14,114 @@ pub struct PairSignal {
     pub half_life_bars: f64,
 }
 
-pub fn analyze_pair(prices_a: &[f64], prices_b: &[f64], window: usize) -> Result<PairSignal, String> {
-    if prices_a.is_empty() {
-        return Err("prices_a cannot be empty".to_string());
+pub fn analyze_pair(a: &[f64], b: &[f64], window: usize) -> Result<PairSignal, String> {
+    if window < 4 {
+        return Err("window must contain at least 4 bars".into());
     }
-    if prices_b.is_empty() {
-        return Err("prices_b cannot be empty".to_string());
+    if a.len() != b.len() {
+        return Err("price series must have equal lengths".into());
     }
-    if prices_a.len() != prices_b.len() {
-        return Err(format!(
-            "prices_a and prices_b must have the same length (got {} vs {})",
-            prices_a.len(),
-            prices_b.len()
-        ));
+    if a.len() < window {
+        return Err(format!("need {window} bars, received {}", a.len()));
     }
-    if window == 0 {
-        return Err("window must be greater than 0".to_string());
+    let a = &a[a.len() - window..];
+    let b = &b[b.len() - window..];
+    if a.iter().chain(b).any(|x| !x.is_finite() || *x <= 0.0) {
+        return Err("prices must be finite and greater than zero".into());
     }
 
-    let len = prices_a.len();
-    if len < window {
-        return Err(format!(
-            "Insufficient data length ({}) for requested window ({})",
-            len, window
-        ));
+    let mean_a = mean(a);
+    let mean_b = mean(b);
+    let covariance: f64 = a
+        .iter()
+        .zip(b)
+        .map(|(x, y)| (x - mean_a) * (y - mean_b))
+        .sum();
+    let variance_b: f64 = b.iter().map(|y| (y - mean_b).powi(2)).sum();
+    if variance_b <= f64::EPSILON {
+        return Err("second price series has no variance".into());
     }
-
-    let actual_window = std::cmp::min(window, len);
-    let start_idx = len - actual_window;
-
-    let sub_a = &prices_a[start_idx..len];
-    let sub_b = &prices_b[start_idx..len];
-
-    let mean_a: f64 = sub_a.iter().sum::<f64>() / actual_window as f64;
-    let mean_b: f64 = sub_b.iter().sum::<f64>() / actual_window as f64;
-
-    let mut num = 0.0;
-    let mut den = 0.0;
-    for i in 0..actual_window {
-        let da = sub_a[i] - mean_a;
-        let db = sub_b[i] - mean_b;
-        num += da * db;
-        den += db * db;
+    let hedge = covariance / variance_b;
+    if !hedge.is_finite() || hedge <= 0.0 {
+        return Err("estimated hedge ratio is not positive and finite".into());
     }
+    let spread: Vec<f64> = a.iter().zip(b).map(|(x, y)| x - hedge * y).collect();
 
-    let hedge_ratio = if den == 0.0 { 1.0 } else { num / den };
-
-    let mut spreads = Vec::with_capacity(actual_window);
-    for i in 0..actual_window {
-        spreads.push(sub_a[i] - hedge_ratio * sub_b[i]);
+    // Use only earlier bars to set the current observation's reference mean
+    // and scale, avoiding the latest bar partially normalizing itself.
+    let baseline = &spread[..spread.len() - 1];
+    let spread_mean = mean(baseline);
+    let variance = baseline
+        .iter()
+        .map(|x| (x - spread_mean).powi(2))
+        .sum::<f64>()
+        / baseline.len() as f64;
+    let std_dev = variance.sqrt();
+    if !std_dev.is_finite() || std_dev <= f64::EPSILON {
+        return Err("historical spread variance is too small for a stable z-score".into());
     }
-
-    let latest_ratio = if *sub_b.last().unwrap_or(&1.0) == 0.0 {
-        0.0
+    let z_score = (spread[spread.len() - 1] - spread_mean) / std_dev;
+    // Zero means the mean-reversion coefficient did not support a finite
+    // positive half-life estimate; do not replace that with a fabricated 10.
+    let half_life = estimate_half_life(&spread, spread_mean)
+        .map(|value| value.clamp(0.25, 10_000.0))
+        .unwrap_or(0.0);
+    let action = if z_score <= -2.0 {
+        "LONG_A_SHORT_B"
+    } else if z_score >= 2.0 {
+        "SHORT_A_LONG_B"
     } else {
-        sub_a.last().unwrap_or(&0.0) / sub_b.last().unwrap_or(&1.0)
+        "HOLD"
     };
-
-    let spread_sum: f64 = spreads.iter().sum();
-    let spread_mean = spread_sum / actual_window as f64;
-
-    let variance_sum: f64 = spreads.iter().map(|s| {
-        let diff = s - spread_mean;
-        diff * diff
-    }).sum();
-
-    let std_dev = if actual_window <= 1 {
-        0.0
-    } else {
-        (variance_sum / actual_window as f64).sqrt()
-    };
-
-    let latest_spread = *spreads.last().unwrap_or(&0.0);
-    let z_score = if std_dev == 0.0 {
-        0.0
-    } else {
-        (latest_spread - spread_mean) / std_dev
-    };
-
-    let mut half_life_bars = 10.0;
-    if actual_window > 3 {
-        let mut sum_s_lag_sq = 0.0;
-        let mut sum_s_lag_d_s = 0.0;
-        for i in 1..actual_window {
-            let s_lag = spreads[i - 1] - spread_mean;
-            let d_s = spreads[i] - spreads[i - 1];
-            sum_s_lag_sq += s_lag * s_lag;
-            sum_s_lag_d_s += s_lag * d_s;
-        }
-        if sum_s_lag_sq > 0.0 {
-            let lambda = sum_s_lag_d_s / sum_s_lag_sq;
-            if lambda < 0.0 {
-                half_life_bars = -(2.0_f64.ln()) / lambda;
-                if half_life_bars.is_nan() || half_life_bars.is_infinite() || half_life_bars <= 0.0 {
-                    half_life_bars = 10.0;
-                }
-            }
-        }
-    }
-
-    let action = if z_score < -2.0 {
-        "LONG_A_SHORT_B".to_string()
-    } else if z_score > 2.0 {
-        "SHORT_A_LONG_B".to_string()
-    } else {
-        "HOLD".to_string()
-    };
-
+    let latest_ratio = a[a.len() - 1] / b[b.len() - 1];
     Ok(PairSignal {
         latest_ratio,
         mean: spread_mean,
         std_dev,
         z_score,
-        action,
-        hedge_ratio,
-        half_life_bars,
+        action: action.into(),
+        hedge_ratio: hedge,
+        half_life_bars: half_life,
     })
 }
 
+fn mean(values: &[f64]) -> f64 {
+    values.iter().sum::<f64>() / values.len() as f64
+}
 
+fn estimate_half_life(spread: &[f64], center: f64) -> Option<f64> {
+    let mut xx = 0.0;
+    let mut xy = 0.0;
+    for pair in spread.windows(2) {
+        let lag = pair[0] - center;
+        xx += lag * lag;
+        xy += lag * (pair[1] - pair[0]);
+    }
+    if xx <= f64::EPSILON {
+        return None;
+    }
+    let lambda = xy / xx;
+    if lambda >= 0.0 || !lambda.is_finite() {
+        return None;
+    }
+    let half_life = -std::f64::consts::LN_2 / lambda;
+    (half_life.is_finite() && half_life > 0.0).then_some(half_life)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::analyze_pair;
+    #[test]
+    fn rejects_bad_prices_and_insufficient_data() {
+        assert!(analyze_pair(&[1.0], &[1.0], 4).is_err());
+        assert!(analyze_pair(&[1.0, 2.0, f64::NAN, 4.0], &[1.0, 2.0, 3.0, 4.0], 4).is_err());
+    }
+    #[test]
+    fn computes_finite_signal_for_correlated_prices() {
+        let a = [100.0, 101.0, 99.8, 102.0, 101.5, 103.0, 102.3, 104.0];
+        let b = [50.0, 50.5, 49.9, 51.0, 50.8, 51.5, 51.2, 52.0];
+        let result = analyze_pair(&a, &b, 8).unwrap();
+        assert!(result.z_score.is_finite());
+        assert!(result.hedge_ratio > 0.0);
+    }
+}

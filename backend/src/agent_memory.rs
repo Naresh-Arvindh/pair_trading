@@ -1,6 +1,8 @@
+use crate::risk_engine::RiskVerdict;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::Path;
+use std::sync::Mutex;
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct DecisionTrace {
@@ -8,7 +10,7 @@ pub struct DecisionTrace {
     pub pair: String,
     pub z_score: f64,
     pub steps_executed: usize,
-    pub verdict: crate::slm_veto::RiskVerdict,
+    pub verdict: RiskVerdict,
     pub skipped_duplicate: bool,
 }
 
@@ -16,9 +18,10 @@ pub struct DecisionTrace {
 pub struct AgentState {
     #[serde(default)]
     pub last_pair: String,
+    #[serde(default)]
     pub last_z_score: Option<f64>,
     #[serde(default)]
-    pub last_verdict: Option<crate::slm_veto::RiskVerdict>,
+    pub last_verdict: Option<RiskVerdict>,
     #[serde(default)]
     pub seen_headlines: Vec<String>,
     #[serde(default)]
@@ -26,20 +29,38 @@ pub struct AgentState {
 }
 
 const STATE_FILE: &str = "agent_state.json";
+static STATE_LOCK: Mutex<()> = Mutex::new(());
 
 pub fn load_agent_state() -> AgentState {
-    if Path::new(STATE_FILE).exists() {
-        if let Ok(content) = fs::read_to_string(STATE_FILE) {
-            if let Ok(state) = serde_json::from_str(&content) {
-                return state;
-            }
-        }
+    let Ok(_guard) = STATE_LOCK.lock() else {
+        return AgentState::default();
+    };
+    if !Path::new(STATE_FILE).exists() {
+        return AgentState::default();
     }
-    AgentState::default()
+    fs::read_to_string(STATE_FILE)
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
 }
 
 pub fn save_agent_state(state: &AgentState) {
-    if let Ok(json) = serde_json::to_string_pretty(state) {
-        let _ = fs::write(STATE_FILE, json);
+    let Ok(_guard) = STATE_LOCK.lock() else {
+        return;
+    };
+    let Ok(json) = serde_json::to_vec_pretty(state) else {
+        return;
+    };
+    let temporary = format!("{STATE_FILE}.tmp");
+    if fs::write(&temporary, json).is_ok() {
+        let _ = fs::rename(temporary, STATE_FILE);
     }
+}
+
+pub fn timestamp() -> String {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_secs()
+        .to_string()
 }

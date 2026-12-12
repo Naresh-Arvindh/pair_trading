@@ -55,3 +55,12 @@ th{text-align:left;color:var(--muted);font-weight:500;padding:10px 12px;backgrou
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
 @media(max-width:560px){.grid4{grid-template-columns:1fr}.row{flex-direction:column}h1{font-size:28px}.legend .muted{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.market-toggle button.market-active {
+  background: #C9FF70;
+  color: #111827;
+  border-color: #C9FF70;
+  font-weight: 700;
+}
+
+.benchmark-meta{margin:12px 0}.benchmark-details,.benchmark-legacy{margin-top:12px}.benchmark-details summary,.benchmark-legacy summary{cursor:pointer;color:var(--accent);padding:10px 0}.benchmark-label{margin:12px 0}.benchmark-json{display:block;width:100%;resize:vertical;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px;font:12px/1.5 ui-monospace,"SF Mono",Menlo,monospace}.benchmark-subhead{font-size:14px;margin:18px 0 8px}.benchmark-legacy>.card{margin-top:8px}

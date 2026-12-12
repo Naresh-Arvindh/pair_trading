@@ -1,4 +1,6 @@
-#[derive(Debug, Clone, serde::Serialize)]
+use serde::Serialize;
+
+#[derive(Debug, Clone, Copy, Serialize)]
 pub struct PairConfig {
     pub id: &'static str,
     pub ticker_a: &'static str,
@@ -8,8 +10,8 @@ pub struct PairConfig {
 }
 
 pub fn get_universe(code: &str) -> Vec<PairConfig> {
-    match code.to_lowercase().as_str() {
-        "india" => vec![
+    if code.eq_ignore_ascii_case("india") {
+        vec![
             PairConfig {
                 id: "HDFCBANK-ICICIBANK",
                 ticker_a: "HDFCBANK.NS",
@@ -29,10 +31,11 @@ pub fn get_universe(code: &str) -> Vec<PairConfig> {
                 ticker_a: "SUNPHARMA.NS",
                 name_a: "Sun Pharma",
                 ticker_b: "DRREDDY.NS",
-                name_b: "Dr Reddy",
+                name_b: "Dr Reddy's Laboratories",
             },
-        ],
-        _ => vec![
+        ]
+    } else {
+        vec![
             PairConfig {
                 id: "PEP-KO",
                 ticker_a: "PEP",
@@ -54,6 +57,6 @@ pub fn get_universe(code: &str) -> Vec<PairConfig> {
                 ticker_b: "AMD",
                 name_b: "AMD",
             },
-        ],
+        ]
     }
 }
