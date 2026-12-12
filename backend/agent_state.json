@@ -1,0 +1,79 @@
+{
+  "last_pair": "SUNPHARMA-DRREDDY",
+  "last_z_score": -1.4403701158430766,
+  "last_verdict": {
+    "veto": true,
+    "catalyst_type": "STRUCTURAL",
+    "reason": "[SUNPHARMA.NS] Sun Pharma Completes Acquisition Of Organon In An All-Cash Txn - Nasdaq",
+    "is_fallback": true,
+    "latency_ms": 0
+  },
+  "seen_headlines": [
+    "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
+    "[PEP] The One Number PepsiCo Stock Investors Should Watch - Trefis",
+    "[KO] A Retiree Who Bought 1,000 Coca-Cola Shares in 2000 Now Owns 2,000 and Collects $4,240 a Year Without Selling - Yahoo Finance",
+    "[KO] Coca-Cola Stock Hit an All-Time High in November. Is It Too Late to Buy? - The Motley Fool",
+    "[SUNPHARMA.NS] Sun Pharma Completes Acquisition Of Organon In An All-Cash Txn - Nasdaq",
+    "[SUNPHARMA.NS] Sun Pharmaceutical Industries Limited (SUNPHARMA) Completes Organon Acquisition - TradingView",
+    "[DRREDDY.NS] DR. REDDY'S LABORATORIES LIMITE (DRREDDY-EQ.NS) Stock Forum &amp; Discussion - Yahoo Finance - Yahoo! Finance Canada",
+    "[DRREDDY.NS] Why is Dr Reddy’s Laboratories stock rising today? - Investing.com"
+  ],
+  "trace_history": [
+    {
+      "timestamp": "1797068591",
+      "pair": "PEP-KO",
+      "z_score": -0.3049130756184412,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "STRUCTURAL",
+        "reason": "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
+        "is_fallback": true,
+        "latency_ms": 0
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797070040",
+      "pair": "PEP-KO",
+      "z_score": -0.3049130756184412,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "STRUCTURAL",
+        "reason": "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
+        "is_fallback": true,
+        "latency_ms": 0
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797071512",
+      "pair": "PEP-KO",
+      "z_score": -0.3049130756184412,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "STRUCTURAL",
+        "reason": "[PEP] PepsiCo Stock And 2 Consumer Staples Picks For Higher Rates - Yahoo Finance",
+        "is_fallback": true,
+        "latency_ms": 0
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797071600",
+      "pair": "SUNPHARMA-DRREDDY",
+      "z_score": -1.4403701158430766,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "STRUCTURAL",
+        "reason": "[SUNPHARMA.NS] Sun Pharma Completes Acquisition Of Organon In An All-Cash Txn - Nasdaq",
+        "is_fallback": true,
+        "latency_ms": 0
+      },
+      "skipped_duplicate": false
+    }
+  ]
+}
